@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zouhour | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --purple: #8254d7;
+  --dark: #24163b;
+  --light: #f8f5ff;
+  --muted: #776b89;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #fff;
+  color: var(--dark);
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 9%;
+  background: rgba(255,255,255,.95);
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--purple);
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--dark);
+  margin-left: 25px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+nav a:hover { color: var(--purple); }
+
+.hero {
+  min-height: 85vh;
+  padding: 100px 9%;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(120deg,#f8f5ff,#eee5ff);
+}
+
+.hero-content { max-width: 720px; }
+
+.tag {
+  color: var(--purple);
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px,7vw,78px);
+  line-height: 1.15;
+  margin: 22px 0;
+}
+
+h1 span { color: var(--purple); }
+
+.hero p {
+  max-width: 570px;
+  line-height: 1.9;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.primary {
+  background: var(--purple);
+  color: white;
+}
+
+.secondary {
+  border: 1px solid var(--purple);
+  color: var(--purple);
+}
+
+.btn:hover { transform: translateY(-4px); }
+
+section { padding: 90px 9%; }
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-bottom: 40px;
+  line-height: 1.8;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.about-box {
+  background: var(--light);
+  padding: 35px;
+  border-radius: 18px;
+  border-left: 5px solid var(--purple);
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+.about-info p {
+  line-height: 2;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.skills {
+  background: var(--light);
+}
+
+.skill-grid, .project-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+
+.skill-card, .project-card {
+  background: white;
+  border-radius: 15px;
+  padding: 28px;
+  border: 1px solid #eee7fa;
+  transition: .3s;
+}
+
+.skill-card:hover, .project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 35px #8b69c51a;
+}
+
+.skill-card h3, .project-card h3 {
+  margin: 14px 0;
+}
+
+.skill-card p, .project-card p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.emoji { font-size: 28px; }
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.project-card .btn {
+  margin-top: 20px;
+  font-size: 13px;
+  padding: 10px 16px;
+}
+
+.project-card small {
+  color: var(--purple);
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.experience {
+  background: var(--light);
+}
+
+.timeline {
+  border-left: 2px solid #d8c5f5;
+  padding-left: 30px;
+}
+
+.timeline-item {
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -37px;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  background: var(--purple);
+  border-radius: 50%;
+}
+
+.timeline-item p {
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 8px;
+}
+
+.contact {
+  text-align: center;
+  background: linear-gradient(120deg,#f8f5ff,#eee5ff);
+}
+
+.contact p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.contact .buttons {
+  justify-content: center;
+}
+
+footer {
+  background: var(--dark);
+  color: white;
+  padding: 25px;
+  text-align: center;
+  font-size: 13px;
+}
+
+@media(max-width:800px) {
+  nav { padding: 18px 5%; }
+  nav a { margin-left: 10px; font-size: 12px; }
+  section { padding: 65px 6%; }
+  .hero { padding: 80px 6%; }
+  .about { grid-template-columns: 1fr; }
+  .skill-grid,.project-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width:480px) {
+  nav { flex-wrap: wrap; gap: 12px; }
+  nav div:last-child { display: flex; flex-wrap: wrap; gap: 10px; }
+  nav a { margin: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">ZOUHOUR.</div>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-content">
+    <div class="tag">BUSINESS INTELLIGENCE STUDENT</div>
+
+    <h1>Hello, I'm <span>Zouhour.</span></h1>
+
+    <p>
+      I'm a Business Intelligence student passionate about
+      data, technology and innovative solutions.
+      I love transforming ideas into meaningful projects
+      and using technology to solve real-world problems.
+    </p>
+
+    <div class="buttons">
+      <a href="#projects" class="btn primary">Explore My Work ↗</a>
+      <a href="#contact" class="btn secondary">Contact Me</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="about">
+    <div>
+      <div class="tag">GET TO KNOW ME</div>
+      <h2 class="section-title">About Me</h2>
+      <div class="about-box">
+        I believe that technology is not just about writing code.
+        It's about understanding problems, exploring possibilities
+        and creating solutions that make a difference.
+      </div>
+    </div>
+
+    <div class="about-info">
+      <p>
+        I am currently a third-year student in Management
+        Information Systems, specializing in Business Intelligence
+        at the Higher Institute of Management of Sousse (ISG).
+      </p>
+      <p>
+        My academic journey has allowed me to explore data analysis,
+        databases, programming and decision-support systems.
+      </p>
+      <p>
+        I am curious, organized and motivated to continuously
+        develop my technical and professional skills.
+      </p>
+      <p><strong>Education:</strong> Licence in Management Information Systems</p>
+      <p><strong>Specialization:</strong> Business Intelligence</p>
+      <p><strong>Location:</strong> Sousse, Tunisia</p>
+      <p><strong>Objective:</strong> PFE Internship</p>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="tag">WHAT I WORK WITH</div>
+  <h2 class="section-title">My Skills</h2>
+  <p class="subtitle">Technologies and tools I have explored through my studies and projects.</p>
+
+  <div class="skill-grid">
+
+    <div class="skill-card">
+      <div class="emoji">📊</div>
+      <h3>Business Intelligence</h3>
+      <p>Power BI, Data Analysis, Statistics, Data Mining and Big Data.</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="emoji">🐍</div>
+      <h3>Programming</h3>
+      <p>Python, C, SQL, PHP and JavaScript.</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="emoji">🗄️</div>
+      <h3>Databases</h3>
+      <p>MySQL, PostgreSQL and relational database modeling.</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="emoji">💻</div>
+      <h3>Web Development</h3>
+      <p>HTML, CSS, React and Node.js.</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="emoji">⚙️</div>
+      <h3>Enterprise Systems</h3>
+      <p>ERP Odoo and Business Process Modeling.</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="emoji">☁️</div>
+      <h3>Tools & Technologies</h3>
+      <p>Microsoft 365, Docker, Git and Cloud fundamentals.</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="projects">
+  <div class="tag">WHAT I'VE BEEN BUILDING</div>
+  <h2 class="section-title">My Projects</h2>
+  <p class="subtitle">A selection of academic and technical projects.</p>
+
+  <div class="project-grid">
+
+    <div class="project-card">
+      <div class="emoji">🏛️</div>
+      <small>2025 – 2026 · ACADEMIC</small>
+      <h3>Citizen Complaints Management</h3>
+      <p>
+        Design of a platform for managing citizen complaints
+        and municipal services, including requirements analysis,
+        business process modeling and database design.
+      </p>
+      <a href="#contact" class="btn secondary">Project Details</a>
+    </div>
+
+    <div class="project-card">
+      <div class="emoji">📱</div>
+      <small>2026 · ACADEMIC</small>
+      <h3>SkillBridge</h3>
+      <p>
+        Concept and progressive development of a mobile
+        application focused on discovering and sharing skills,
+        exploring FlutterFlow and Firebase authentication.
+      </p>
+      <a href="#contact" class="btn secondary">Project Details</a>
+    </div>
+
+    <div class="project-card">
+      <div class="emoji">🏢</div>
+      <small>2026 · ERP PROJECT</small>
+      <h3>ERP-Rently</h3>
+      <p>
+        Participation in an ERP project using Odoo and Docker,
+        including exploration and development of a custom
+        AIESEC Opportunities module.
+      </p>
+      <a href="#contact" class="btn secondary">Project Details</a>
+    </div>
+
+  </div>
+</section>
+
+<section class="experience" id="experience">
+  <div class="tag">MY JOURNEY</div>
+  <h2 class="section-title">Experience & Activities</h2>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <h3>IT Support Intern — Tunisie Telecom</h3>
+      <small>July 2026 · Kairouan</small>
+      <p>Summer internship providing an opportunity to discover a professional IT environment.</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>IEEE Student Club</h3>
+      <p>Participation in student club activities, developing communication, collaboration and teamwork skills.</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>Academic Journey — ISG Sousse</h3>
+      <p>Licence in Management Information Systems, specializing in Business Intelligence.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="tag">LET'S CONNECT</div>
+  <h2 class="section-title">Have a project in mind?</h2>
+  <p>
+    I'm currently looking for a final-year internship (PFE)
+    where I can learn, contribute and grow.
+    Let's connect!
+  </p>
+
+  <div class="buttons">
+    <a href="mailto:zzramdini@gmail.com" class="btn primary">Email Me ↗</a>
+    <a href="https://www.linkedin.com/in/zouhour-zramdini-0554a7319/"
+       target="_blank" class="btn secondary">LinkedIn ↗</a>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> Zouhour Zramdini. Made with 💜
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+const cards = document.querySelectorAll(".skill-card, .project-card");
+
+cards.forEach(card => {
+  card.addEventListener("mouseenter", () => {
+    card.style.transition = "0.3s";
+  });
+});
+</script>
+
+</body>
+</html>
